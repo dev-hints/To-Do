@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do</title>
+    <meta name="description" content="A premium and advanced to-do list application for ultimate productivity.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar glass-panel">
+            <div class="logo">
+                <div class="logo-icon">T</div>
+                <h1>To-Do</h1>
+            </div>
+
+            <nav class="filters">
+                <h3>Filters</h3>
+                <button class="filter-btn active" data-filter="all">All Tasks</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </nav>
+
+            <nav class="categories">
+                <h3>Categories</h3>
+                <button class="category-btn active" data-category="all">All Categories</button>
+                <button class="category-btn" data-category="work">
+                    <span class="dot work-dot"></span> Work
+                </button>
+                <button class="category-btn" data-category="personal">
+                    <span class="dot personal-dot"></span> Personal
+                </button>
+                <button class="category-btn" data-category="urgent">
+                    <span class="dot urgent-dot"></span> Urgent
+                </button>
+            </nav>
+
+            <div class="stats-card">
+                <h3>Progress</h3>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progress-fill"></div>
+                </div>
+                <p id="progress-text">0 / 0 Completed</p>
+            </div>
+        </aside>
+        <main class="main-content">
+            <header class="header glass-panel">
+                <div class="header-titles">
+                    <h2>Good evening!</h2>
+                    <p>Let's get things done today.</p>
+                </div>
+                <div class="date-display" id="date-display">
+                    -- -- ----
+                </div>
+            </header>
+
+            <section class="task-input-section glass-panel">
+                <form id="task-form">
+                    <div class="input-row">
+                        <input type="text" id="task-input" placeholder="What needs to be done?" required
+                            autocomplete="off">
+                        <button type="submit" class="add-btn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="task-options">
+                        <div class="option-group">
+                            <label for="task-category">Category:</label>
+                            <select id="task-category">
+                                <option value="work">Work</option>
+                                <option value="personal">Personal</option>
+                                <option value="urgent">Urgent</option>
+                            </select>
+                        </div>
+                        <div class="option-group">
+                            <label for="task-priority">Priority:</label>
+                            <select id="task-priority">
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <section class="task-list-section">
+                <ul id="task-list" class="task-list">
+                    <!-- Tasks will be injected here via JS -->
+                </ul>
+                <div id="empty-state" class="empty-state glass-panel">
+                    <div class="empty-icon">✨</div>
+                    <h3>No tasks found</h3>
+                    <p>You're all caught up! Time to relax or add a new task.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
